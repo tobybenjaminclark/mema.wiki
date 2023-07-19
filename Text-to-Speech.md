@@ -1,1 +1,0 @@
-MeMa3 Text to Speech uses the gTTS (Google Text To Speech) Library. This processes and generates audio offline and is available through the functions in `mema_text_to_speech.py`. For most purposes, calling the `speak(text: str)` function, which plays the given string asynchronously on a separate thread.
