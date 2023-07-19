@@ -1,1 +1,0 @@
-MeMa3 Speech Recognition uses the `SpeechRecognition` library, to use this call the `listen(callback: function` command in `mema_speech_recognition.py` and provide a function to callback to. Currently issues regarding muting ALSA output in terminal.
