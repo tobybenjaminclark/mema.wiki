@@ -101,6 +101,8 @@ Initializes the `facial_recognition` frame, starts video capture from the defaul
   - `callback`: A function to handle the recognized face names, the recognized face name gets passed to this.
   - `*args, **kwargs`: Additional arguments and keyword arguments to pass to the superclass constructor, can be modified to accept what is requested.
 
+<br>
+
 ### Facial Recognition Methods
 
 1. ```load_face_encodings(self)```
@@ -124,10 +126,14 @@ Initializes the `facial_recognition` frame, starts video capture from the defaul
 7. ```quit(self)```
     <br>Stops the facial recognition process and releases the webcam. It is called when the class is destroyed.
 
+<br>
+
 ### Destruction & Webcam Releasee
 The class destructor `__del__(self)` calls the `quit()` method to stop the facial recognition process and release the webcam. It's important to call this method before switching to the parent, as there are current misconceptions about the `del` keyword in Python3. `del` does not call the associated delete (`__repr__`) method, instead this is called during `garbage collection`. Essentially, call the `.quit()` command before envoking `switch_content` or `reset_path`.
 
 > :warning: **Failure to envoke the `quit()` command before exiting the current frame will misconfigure webcam streams and may break further pages that use this.**
+
+<br>
 
 ## Facial Recognition Sidenotes
 The face recognition process uses face images stored in the `databank` directory. Each user's face is represented by a separate folder containing a `header.json` file with user details and a `face.jpg` image containing the user's face. The recognized face names are passed to the specified `callback` function for further handling. Please refer to the provided documentation links for more details on the libraries used in this code.
@@ -166,3 +172,46 @@ speak_thread(text: str) -> None
 * The **TTS** playback is executed asynchronously using [threads](https://docs.python.org/3/library/threading.html), allowing the rest of the program to **continue running without waiting** for speech playback to finish.
 
 * The **TTS** module includes **error handling** for cases where the file generation or playback might fail. Any exceptions encountered during this process will be **caught and printed**, but the TTS functionality **will not interrupt** the rest of the program's execution.
+
+<br>
+
+# Video Generation & Export
+This Python script, named "Memoryspace Video Creator," is designed to create a video from a collection of image and video frames contained in a memoryspace directory. Each frame is displayed along with its corresponding label centered at the bottom for a fixed duration. The resulting video is saved to the specified output path. **It does not handle the burning of the generated memorymovie to the disc.**.
+
+### Video Generation Functional Interface
+
+```python
+create_memoryspace_video(memoryspace_path: str, output_path: str) -> None
+```
+> This function creates a memoryspace video from the frames in the given `memoryspace_path` and saves it to the `output_path`. Each frame is displayed with its corresponding label centered at the bottom for a fixed duration.
+>- `memoryspace_path` (str): The path to the memoryspace directory containing image and video frames.
+>- `output_path` (str): The path where the resulting memoryspace video will be saved.<br>
+
+
+<br>
+
+```python
+get_frame_paths(memoryspace_path: str) -> list[str]
+```
+> This function takes a `memoryspace_path` as input, which is the path to the memoryspace directory containing image and video frames. It collects the paths of image and video files that contain 'content' in their filename from the specified memoryspace and returns them as a list of strings (file paths).
+
+<br>
+
+```python
+get_labels(frame_paths: list[str]) -> dict[str, str]
+```
+> This function processes label files for each frame in the given list of `frame_paths` and returns a dictionary containing frame numbers as keys and their corresponding labels as values.
+
+<br>
+
+```python
+create_black_screen_with_label(label: str, frame_size: tuple[int, int]) -> np.ndarray
+```
+> This function creates a black screen with the `label` displayed at the center. It returns a numpy array representing the black screen with the label displayed at the center. The `frame_size` is a tuple of two integers representing the resolution (width and height) of the frame.
+
+<br>
+
+### Video Generation Sidenotes
+The script's main part is located at the end and is executed when the script is run as the main program. It sets the `memoryspace_path` and `output_path`, and then calls the `create_memoryspace_video` function to create the memoryspace video.
+
+**Note:** The `mema_constants` module is assumed to be available and contains constant values for the `MEMA_EXPORT_LABEL_DURATION` and `MEMA_EXPORT_FRAME_CONSTANT`.
