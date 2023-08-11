@@ -36,8 +36,10 @@ Just another note that these worked for the **Flashforge Creator 3** with **GEEE
 
 ##### **PLA Usage & Requirements**
 When printing MeMa, we used a total of **2 Reels (2kg)** of **GEEETECH PLA** Filament. This accounted for **1 misprint** of a quadrant section, and may vary depending on how the print proceeds. It is **reccommended to use the same PLA type and colour for all 4 segments of MeMa**, however this is not required.
+<br>
 
 ##### **4-Component Shell Reference Sheet**
+> :warning: **These settings should only be used for the 4-compartment large shell**. This is because other parts of the MeMa shell require more integrity and strength, hence requiring different infil types and percentages.
 <div align="center">
   <table class="center">
     <thead>
